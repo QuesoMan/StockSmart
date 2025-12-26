@@ -1,106 +1,106 @@
-# <span style="color: limegreen;">Micro Center Stock Application (MCSA) v1.0.1</span>
+# Micro Center Stock Application (MCSA) v2.0.0
 
-###### <i>Licensed with Apache 2.0 - Check the <b>LICENSE</b> file in the main branch for more information</i>
+###### *Licensed with Apache 2.0 - Check the **LICENSE** file in the main branch for more information*
 
 Check the stock of a specific Micro Center product. Optionally, securely link your email to get notified when your selected product is in stock.
 
-## <span style="color: limegreen;">Installation</span>
+## What's New in v2.0.0
 
-<i>**Note: The default code looks for an AMD Ryzen 7 9800X3D at a Micro Center Store in Dallas, TX</i>
+- **Cloudflare Bypass** - Automatic handling of Cloudflare bot protection
+- **Stealth Mode** - Chrome stealth options to avoid detection
+- **Better Logging** - Timestamps and status messages for all operations
+- **Configuration at Top** - Easy-to-edit config variables (no more hunting for line numbers)
+- **Graceful Exit** - Ctrl+C properly stops the program
+- **Improved Email** - Notifications include direct product link
 
+## Installation
 
-<b>Step-by-step instructions for setting up the project:</b>
-    <br>
-1.  <b>Clone the repository:</b>
+**Note:** The default code monitors an NVIDIA RTX 5090 at Miami Micro Center
+
+### Step-by-step instructions:
+
+1. **Clone the repository:**
     ```bash
     git clone https://github.com/ayoTyler/Micro-Center-Stock-Application.git
     ```
-    *Alternatively: If you choose to download the <b>.zip</b> from GitHub:<br>
-    1\. Extract the files to a folder using <i>7zip</i> or <i>WinRAR</i> <br>
-    2\. Open the <b>MCSA.py</b> application in a Python-supported IDE. (I recommend <i>PyCharm Community Edition</i>) <br>
-    <br>
-2.  <b>Open the command console/terminal window within your IDE. Change directory (cd) to the project folder's location (if needed) and run the following:</b>
+    
+2. **Install dependencies:**
     ```bash
+    cd Micro-Center-Stock-Application
     pip install -r requirements.txt
     ```
-    *Alternatively: To use your system's command console/terminal window to install the items listed within the requirements folder:<br>
-    1\. Change directory (cd) to the project folder's location that contains <b>requirements.txt</b> <br>
-    2\. Run the above command<br>
-    <br>
-3.  <b>On Line 23 within the code, replace the Store Identification Number with your local Micro Center Store Identification Number:</b>
+
+3. **Configure the script** - Edit the top of `MCSA.py`:
     ```python
-    # Line 23
-    'value': 'store number here',
+    # Configuration
+    STORE_ID = '185'  # Your Micro Center store ID
+    PRODUCT_URL = "https://www.microcenter.com/product/..."  # Product you want
+    CHECK_INTERVAL = 60  # Seconds between checks
     ```
-    <br>
-    <b>To find your local Micro Center Store Number:</b><br>
-    1. Make sure you have selected a store on www.microcenter.com<br>
-    2. Right-Click the page, choose 'Inspect'<br>
-    3. Click the double arrow (>>) at the top of the Inspect Element console and select 'Application'<br>
-    4. Under 'Storage', click 'Cookies'<br>
-    5. Under the 'Name' column, look for 'storeSelected' and find the appropriate value associated with that cookie.<br>
-    6. Replace the number on Line 23 in the code with the appropriate Store Identification Number as shown in the example below.<br>
-    
-    ```python
-    # Example
-    # Line 23
-    'value': '131',
+
+### Finding Your Store ID
+
+1. Go to www.microcenter.com and select your store
+2. Right-click the page → 'Inspect'
+3. Click the >> arrows → select 'Application'
+4. Under 'Storage' → 'Cookies'
+5. Find `storeSelected` - that's your store ID
+
+**Common Store IDs:**
+| Store | ID |
+|-------|-----|
+| Dallas | 131 |
+| Miami | 185 |
+| Houston | 155 |
+
+4. **Run the script:**
+    ```bash
+    python MCSA.py
     ```
-    <br>
-4.  <b>On Line 30 within the code, replace the Product Page URL with your desired product:</b>
-    ```python
-    # Line 30 - Get the product page URL
-    driver.get("https://www.microcenter.com/your-product-url-here")
-    ```
-    <br>
-5.  <b><i>(Optional)</i> Adjust the speed that the program functions:</b>
-    <br>
-    <br>
-    Slower Internet = Higher Number (~30)
-    ```python
-    # Line 18 & Line 33 - Wait for the page to load, 
-    # adjust as needed (seconds)
-    time.sleep(30)
-    ```
-    
-    <br>
-    
-    Faster Internet = Lower Number (~5)
-    ```python
-    # Line 18 & Line 33 - Wait for the page to load, 
-    # adjust as needed (seconds)
-    time.sleep(5)
-    ```
-    
-    <br>
-    It is <u>NOT</u> recommended to set the number below 5.
-    <br>
-    <br>
-6.  <b><i>(Optional)</i> When you run the program, follow the instructions in the terminal/run console to securely connect your email to the application.</b><br>
-    <br>
-    When linked, this application sends you an alert email when your desired product is in stock. Otherwise, the program will run normally and notify you via the terminal/run console.<br>
-    <br>
-    <b>To securely link your email, follow the instructions in the terminal/run console or the instructions below:</b><br>
-    1\. Go to myaccount.google.com<br>
-    2\. Search 'App Passwords' and click the respective option<br>
-    3\. In the 'App name' field, enter any title specific to this program<br>
-    4\. Copy and paste the newly generated password into the appropriate fields given to you in the terminal/run console<br>
-    5\. Enter your email<br> 
-    6\. Enter your password<br>
-    7\. Expect to receive a test email from yourself confirming that your email is linked with the application<br>
 
-<span style="color: limegreen;"><b><u>That's all!</u></span> Leave the program running in the background. If you shut down the computer, be sure to run through the steps again to get it working again. </b>
+5. **(Optional) Email Notifications:**
+   
+   Follow the prompts to link your Gmail for stock alerts:
+   1. Go to myaccount.google.com
+   2. Search 'App Passwords' and click it
+   3. Create a new app password for this program
+   4. Enter your email and the generated password when prompted
 
-### <span style="color: goldenrod;">Future Update Plans</span>
+## Usage
 
-1.  Show and email the amount in stock<br>
-2.  GUI window<br>
-3.  Multiple Micro Center stores listed - no code-changing required<br>
-4.  Works for other websites<br>
+```
+[2025-12-26 02:30:00] Starting stock checker...
+[2025-12-26 02:30:00] Checking every 60 seconds
+[2025-12-26 02:30:00] Store ID: 185
+--------------------------------------------------
+[2025-12-26 02:30:01] Loading microcenter.com...
+[2025-12-26 02:30:02] Loading product page...
+[2025-12-26 02:30:03] ✗ Out of Stock
+[2025-12-26 02:30:03] Next check in 60s...
+```
 
+Press `Ctrl+C` to stop the program.
 
-### <span style="color: darkturquoise;">If this program helped you, buy me a coffee :)</span><br>
+## Troubleshooting
 
-https://buymeacoffee.com/ayotyler     < - - - - - - - - - - - - - - - - - 
-<br>
-<br>
+### Cloudflare Blocking
+If you see "Waiting for Cloudflare..." messages timing out:
+- Try using a VPN with a US server
+- Cloudflare may be stricter for non-US connections
+
+### Email Not Sending
+- Make sure you're using an **App Password**, not your regular Gmail password
+- Enable 2FA on your Google account if not already
+
+## Future Update Plans
+
+1. Show and email the amount in stock
+2. GUI window
+3. Multiple Micro Center stores - no code-changing required
+4. Support for other websites
+
+## Support
+
+If this program helped you, buy me a coffee :)
+
+https://buymeacoffee.com/ayotyler
